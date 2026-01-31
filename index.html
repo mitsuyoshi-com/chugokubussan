@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国物産株式会社 | 明治元年創業 牛用配合飼料の製造・販売</title>
+    <meta name="description" content="明治元年創業。岡山県笠岡市の中国物産株式会社は、牛用配合飼料の製造・販売を通じて、日本の畜産農家様と共に歩み続けています。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Config & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: '#f5f5f0', // Stone 100-ish
+                            dark: '#1a3c34', // Deep Green
+                            light: '#e8eceb', 
+                            gold: '#c5a059', // Elegant Gold
+                            accent: '#d97706', // Amber for subtle warmth
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(rgba(26, 60, 52, 0.4), rgba(26, 60, 52, 0.6)), url('https://images.unsplash.com/photo-1545420333-23d139181217?q=80&w=2070&auto=format&fit=crop')",
+                        'texture': "url('https://www.transparenttextures.com/patterns/cubes.png')", // Subtle texture
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #fcfcfc;
+            color: #333;
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 0.2em;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        /* Parallax effect utility */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding-top: 8rem;
+                padding-bottom: 8rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-stone-50 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-dark flex items-center justify-center text-brand-gold font-serif font-bold text-xl rounded-sm">中</div>
+                    <div>
+                        <h1 class="font-serif font-bold text-xl text-gray-900 tracking-widest leading-none">中国物産</h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Chugoku Bussan Co., Ltd.</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition duration-300 relative group">
+                        企業理念
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#business" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition duration-300 relative group">
+                        事業内容
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#strength" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition duration-300 relative group">
+                        選ばれる理由
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="bg-brand-dark text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition duration-300 shadow-lg transform hover:-translate-y-0.5">
+                        お問い合わせ
+                    </a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand-dark transform translate-x-full flex flex-col items-center justify-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#about" class="text-2xl font-serif text-white hover:text-brand-gold mobile-link">企業理念</a>
+            <a href="#business" class="text-2xl font-serif text-white hover:text-brand-gold mobile-link">事業内容</a>
+            <a href="#strength" class="text-2xl font-serif text-white hover:text-brand-gold mobile-link">選ばれる理由</a>
+            <a href="#company" class="text-2xl font-serif text-white hover:text-brand-gold mobile-link">会社概要</a>
+            <a href="#contact" class="bg-brand-gold text-brand-dark px-8 py-3 rounded-full text-lg font-bold shadow-lg mobile-link">お問い合わせ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden parallax bg-hero-pattern">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1500">
+            <p class="text-brand-gold font-medium tracking-[0.3em] mb-4 text-sm md:text-base">SINCE 1868 - MEIJI 1</p>
+            <h2 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-8 drop-shadow-lg">
+                150年の歴史を、<br class="md:hidden">未来の糧に。
+            </h2>
+            <p class="text-white/90 text-lg md:text-xl font-light tracking-wide mb-10 max-w-2xl mx-auto leading-relaxed">
+                明治元年創業。岡山の地から、<br>
+                進化し続ける技術で日本の畜産を支え続けます。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#business" class="border border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-dark transition duration-300 min-w-[180px]">
+                    事業を知る
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white/70 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Message / Philosophy -->
+    <section id="about" class="section-padding relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1627914046036-72f5d5353169?q=80&w=2069&auto=format&fit=crop" alt="牧場の風景" class="w-full h-auto object-cover transform hover:scale-105 transition duration-700">
+                    </div>
+                    <!-- Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-lg shadow-xl hidden md:block border-l-4 border-brand-gold">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">FOUNDED</p>
+                        <p class="text-3xl font-serif font-bold text-brand-dark">明治元年</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <h3 class="text-brand-gold font-bold tracking-widest mb-3 uppercase text-sm">Our Philosophy</h3>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-8 leading-snug">
+                        老舗とは、<br>
+                        進化し続けること。
+                    </h2>
+                    <div class="prose text-gray-600 leading-loose space-y-6">
+                        <p>
+                            私たち中国物産株式会社は、明治元年の創業以来、150年以上にわたり牛用配合飼料の製造・販売を行ってまいりました。
+                        </p>
+                        <p>
+                            長い歴史の中で培ってきたのは、単なる「伝統」だけではありません。それは、時代の変化や現場の声に耳を傾け、常に最適な飼料を追求し続ける「進化」の姿勢です。
+                        </p>
+                        <p>
+                            一頭一頭の牛の健康を考え、一軒一軒の農家様の経営に寄り添う。古き良き信頼を守りながら、最新の栄養学と製造技術で、畜産業界の未来を共に創ってまいります。
+                        </p>
+                    </div>
+                    <div class="mt-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" alt="Signature" class="h-12 opacity-50">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Business -->
+    <section id="business" class="section-padding bg-brand-light/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h3 class="text-brand-gold font-bold tracking-widest mb-2 uppercase text-sm">Services</h3>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark">事業内容・製品</h2>
+                <div class="w-12 h-1 bg-brand-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549411939-2a91176229c1?q=80&w=2072&auto=format&fit=crop" alt="飼料製造" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/0 transition"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-industry text-brand-gold text-2xl"></i>
+                            <h3 class="font-serif text-xl font-bold text-gray-900">配合飼料の製造・販売</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            厳選された原料を使用し、成長段階（幼牛・肥育・繁殖）に応じた最適な栄養バランスの飼料を製造。安定した品質で、牛の健康と成長を支えます。
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>多品種小ロット対応</li>
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>オリジナル配合の相談可</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1596733430284-f74377ed0586?q=80&w=2070&auto=format&fit=crop" alt="研究開発" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-flask text-brand-gold text-2xl"></i>
+                            <h3 class="font-serif text-xl font-bold text-gray-900">機能性飼料の開発</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            ビタミン強化や消化吸収の改善など、特定の目的に特化した機能性飼料を開発。現場の課題解決に直結する、高付加価値な製品ラインナップ。
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>暑熱対策</li>
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>肉質向上プログラム</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1533280385001-c32ff4cb760b?q=80&w=2036&auto=format&fit=crop" alt="コンサルティング" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-handshake text-brand-gold text-2xl"></i>
+                            <h3 class="font-serif text-xl font-bold text-gray-900">飼養コンサルティング</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            飼料を売るだけではありません。農場ごとの環境や牛の状態に合わせ、最適な給与プログラムや管理方法をご提案。共に収益向上を目指します。
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-2 border-t pt-4">
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>現場訪問サポート</li>
+                            <li class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i>データ分析・改善提案</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="strength" class="section-padding bg-brand-dark text-white relative overflow-hidden">
+        <!-- Texture overlay -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-brand-gold font-bold tracking-widest mb-2 uppercase text-sm">Why Choose Us</h3>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold mb-8 leading-tight">
+                        選ばれ続ける、<br>
+                        3つの理由。
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed mb-8">
+                        長い歴史にあぐらをかかず、常に現場主義を貫いてきました。<br>
+                        大手メーカーにはできないきめ細やかな対応と、<br>
+                        長年の知見が生み出す「確かな品質」があります。
+                    </p>
+                    <a href="#contact" class="inline-flex items-center text-brand-gold font-bold hover:text-white transition">
+                        ご相談はこちら <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-brand-gold/50 transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-history text-3xl text-brand-gold mb-4"></i>
+                        <h4 class="font-serif text-xl font-bold mb-2">150年超の実績</h4>
+                        <p class="text-sm text-gray-300">明治元年からの歴史は信頼の証。数々の危機や変化を乗り越えてきた知見があります。</p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-brand-gold/50 transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-users-cog text-3xl text-brand-gold mb-4"></i>
+                        <h4 class="font-serif text-xl font-bold mb-2">現場密着の提案力</h4>
+                        <p class="text-sm text-gray-300">営業担当が畜舎へ足を運び、牛の状態を見て配合を調整。二人三脚のサポート体制。</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-brand-gold/50 transition duration-300 sm:col-span-2" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-shield-alt text-3xl text-brand-gold mb-4"></i>
+                        <h4 class="font-serif text-xl font-bold mb-2">安心・安全の品質管理</h4>
+                        <p class="text-sm text-gray-300">原料の受け入れから製造、出荷まで厳格な管理体制を構築。牛の健康は、人の食の安全につながっています。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners / Farmers -->
+    <section class="section-padding bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-12" data-aos="fade-up">畜産農家様と共に</h2>
+            
+            <div class="relative rounded-2xl overflow-hidden bg-white shadow-xl max-w-5xl mx-auto" data-aos="zoom-in">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="h-64 md:h-auto relative">
+                        <img src="https://images.unsplash.com/photo-1595856111361-b472e399589d?q=80&w=2070&auto=format&fit=crop" alt="農家との対話" class="w-full h-full object-cover absolute inset-0">
+                    </div>
+                    <div class="p-10 md:p-16 flex flex-col justify-center text-left">
+                        <i class="fas fa-quote-left text-4xl text-brand-light mb-4"></i>
+                        <h3 class="font-bold text-xl mb-4 text-brand-dark">「かゆい所に手が届く、最高のパートナー」</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            大手の飼料も使ってきましたが、中国物産さんは何より「対応の早さ」と「融通」が違います。うちの牛の喰いつきを見て、すぐに配合の相談に乗ってくれる。古い付き合いですが、常に新しい提案を持ってきてくれるのが頼もしいですね。
+                        </p>
+                        <p class="text-sm text-gray-400 font-medium">岡山県内 肥育農家 様</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Info -->
+    <section id="company" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl font-bold text-brand-dark">会社概要</h2>
+            </div>
+            <div class="border-t border-gray-200">
+                <dl class="divide-y divide-gray-200">
+                    <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="text-sm font-medium text-gray-500">会社名</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">中国物産株式会社</dd>
+                    </div>
+                    <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="text-sm font-medium text-gray-500">創業</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">明治元年（1868年）</dd>
+                    </div>
+                    <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="text-sm font-medium text-gray-500">本社所在地</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">〒714-0081 岡山県笠岡市...</dd>
+                    </div>
+                    <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                        <dt class="text-sm font-medium text-gray-500">事業内容</dt>
+                        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                            牛用配合飼料の製造および販売<br>
+                            畜産経営コンサルティング<br>
+                            肥料・畜産資材の販売
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section id="contact" class="py-20 bg-brand-light relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-16 border-t-8 border-brand-dark" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">お問い合わせ</h2>
+                <p class="text-gray-600 mb-10">
+                    飼料の配合に関するご相談、お見積もり、採用に関するお問い合わせなど、<br class="hidden md:inline">お気軽にご連絡ください。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Tel -->
+                    <div class="bg-stone-50 p-8 rounded-xl border border-gray-100">
+                        <p class="text-sm text-gray-500 mb-2">お電話でのお問い合わせ</p>
+                        <a href="tel:086-5xx-xxxx" class="text-3xl font-serif font-bold text-brand-dark hover:text-brand-gold transition">
+                            086-5xx-xxxx
+                        </a>
+                        <p class="text-xs text-gray-400 mt-2">平日 8:30〜17:30（土日祝休）</p>
+                    </div>
+
+                    <!-- Web Form -->
+                    <div class="bg-brand-dark text-white p-8 rounded-xl flex flex-col justify-center items-center">
+                        <p class="text-sm text-gray-300 mb-4">Webからのお問い合わせ</p>
+                        <a href="#" class="inline-block bg-brand-gold text-brand-dark font-bold py-3 px-8 rounded-full hover:bg-white transition duration-300 w-full max-w-xs shadow-lg">
+                            お問い合わせフォーム
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h2 class="font-serif text-2xl font-bold mb-1">中国物産株式会社</h2>
+                    <p class="text-xs text-gray-400 tracking-wider">CHUGOKU BUSSAN CO., LTD.</p>
+                </div>
+                <div class="flex space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">企業理念</a>
+                    <a href="#" class="hover:text-white transition">事業内容</a>
+                    <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+                &copy; Chugoku Bussan Co., Ltd. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS (Animation On Scroll)
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        
+        // Close menu when link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Sticky Header effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.replace('bg-white/90', 'bg-white/95');
+                header.classList.replace('h-20', 'h-16');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.replace('bg-white/95', 'bg-white/90');
+                header.classList.replace('h-16', 'h-20');
+            }
+        });
+    </script>
+</body>
+</html>
